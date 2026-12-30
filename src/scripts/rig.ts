@@ -66,7 +66,10 @@ async function move(to:number,automatic=false,explicitPlayback=false){
   play.classList.add('playing');
   play.title='Pause suspension motion';
   play.setAttribute('aria-label',play.title);
-  const ahead=(n:number)=>{if(n>=1&&n<=60)void getFrame(n)};
+  // Only fetch frames on this leg. The short intro turns around at frame 16.
+  const ahead=(n:number)=>{
+    if(n>0 && n<=60 && (to-n)*dir>=0)void getFrame(n);
+  };
   for(let n=1;n<=4;n++)ahead(start+n*dir*step);
   while(token===animation && frame!==to && inView){
     const n=dir===1?Math.min(frame+step,to):Math.max(frame-step,to);

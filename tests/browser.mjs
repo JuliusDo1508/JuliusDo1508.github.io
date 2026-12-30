@@ -98,7 +98,23 @@ try{
   await p.goto(base+'/work/'+project.slug+'/');
   for(const m of clips)console.log('PASS',m.file,await play(p,'video[src="/media/'+m.file+'.mp4"]'));
  }
- const mobile=await open({viewport:{width:375,height:812},hasTouch:true});
+ const mobile=await open({viewport:{width:375,height:812},hasTouch:true,reducedMotion:'no-preference'});
+ const intro=new Set();
+ mobile.on('request',req=>{
+   const path=new URL(req.url()).pathname;
+   if(path.startsWith('/motion/'))intro.add(path);
+ });
+ await mobile.goto(base+'/');
+ await mobile.waitForFunction(()=>document.querySelector('#travel').valueAsNumber>0);
+ await mobile.waitForFunction(()=>document.querySelector('#travel').valueAsNumber===0);
+ assert.deepEqual(intro,new Set(['/motion/small.webp',...Array.from({length:8},(_,i)=>'/motion/compact/'+(i+1)*2+'.webp')]));
+ console.log('PASS mobile intro loads only its 8 compact animation frames');
+ await mobile.emulateMedia({reducedMotion:'reduce'});
+ await mobile.goto(base+'/#playground');
+ await mobile.waitForFunction(()=>Math.abs(document.querySelector('#playground').getBoundingClientRect().top)<90);
+ await mobile.goto(base+'/?view=index#work');
+ await mobile.locator('.work.compact').waitFor();
+ assert.equal(await mobile.locator('.card:visible').count(),projects.length);
  await mobile.goto(base+'/');
  await activate(mobile,'.menu');
  assert.equal(await mobile.locator('#primary').isVisible(),true);
