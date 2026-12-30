@@ -1,0 +1,176 @@
+---
+import Icon from './Icon.astro';
+const url='/work/igvc-suspension/';
+const tick=[...Array(96)].map((_,i)=>i);
+---
+<section class="hero" aria-labelledby="name">
+  <div class="light"></div>
+  <div class="page face">
+    <div class="intro">
+      <p class="kicker">Mechanical engineering <b>/</b> Georgia Tech</p>
+      <h1 id="name">Julius Do<span>.</span></h1>
+      <p class="pitch">I build robots, race car hardware, and the electronics that bring them to life.</p>
+      <div class="cta">
+        <a href="#work" class="btn primary">Explore work <Icon name="down" size={18}/></a>
+        <a href="#contact" class="minor">Get in touch <Icon size={17}/></a>
+      </div>
+    </div>
+    <div class="rig" id="rig">
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 640 640" stroke="currentColor" fill="none">
+          <circle cx="320" cy="320" r="281" stroke-width=".65" opacity=".4"/>
+          <circle cx="320" cy="320" r="247" stroke-dasharray="3 6" stroke-width=".7" opacity=".54"/>
+          <path d="M12 320h616M320 12v616" stroke-dasharray="11 7 3 7" opacity=".37"/>
+          {tick.map(i=><path d={'M320 32v-'+(i%12===0?16:i%3===0?9:4)} transform={'rotate('+i*3.75+' 320 320)'} stroke-width={i%12===0?'1.3':'.7'}/>)}
+          <path d="M320 39a281 281 0 0 1 198.7 82.3" stroke="var(--orange)" stroke-width="1.2" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="model" id="mechanism">
+       <div class="shade"></div>
+       <picture>
+         <source media="(max-width:640px)" srcset="/motion/small.webp" />
+         <img id="poster" width="1920" height="1699" fetchpriority="high" loading="eager" draggable="false" alt="Illustrated IGVC suspension with an orange spring, four steel links and a swerve wheel" src="/motion/0.webp"/>
+       </picture>
+       <img id="moving" alt="" width="1920" height="1699" draggable="false" hidden/>
+       <div class="marker marker-a">
+        <button type="button" class="point" aria-expanded="false" aria-controls="hint-a" aria-label="Inspect spring and damper"><Icon name="plus" size={16}/></button>
+        <div id="hint-a" class="hint" hidden><strong>Spring &amp; damper</strong>As the wheel moves up, the spring compresses and the damper slows the motion.</div>
+       </div>
+       <div class="marker marker-b">
+        <button type="button" class="point" aria-expanded="false" aria-controls="hint-b" aria-label="Inspect swerve drive"><Icon name="plus" size={16}/></button>
+        <div id="hint-b" class="hint" hidden><strong>Swerve drive</strong>Two motors let each wheel steer and drive independently.</div>
+       </div>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="availability"><i aria-hidden="true"></i>Open to internships</div>
+      <div class="controls">
+        <a class="fig mono" href={url}><span>Fig. 01</span> <b>/</b> IGVC suspension <Icon size={13}/></a>
+        <div class="slider">
+          <button class="switch" id="play" type="button" aria-label="Play suspension motion" title="Play suspension motion"><Icon name="play" size={14}/><Icon name="pause" size={16}/></button>
+          <input aria-label="Suspension motion and exploded view" type="range" id="travel" min="0" max="60" value="0"/>
+          <button class="split mono" type="button" id="explode" aria-pressed="false"><Icon name="layers" size={16}/><span>Explode</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/rig.ts"></script>
+<style>
+.hero{position:relative;isolation:isolate}
+.light{position:absolute;inset:calc(-1 * var(--header)) 0 0;z-index:-1;pointer-events:none;overflow:hidden;
+background:radial-gradient(ellipse 47% 66% at 80% 32%,#9c53242b 0%,#6a443424 45%,transparent 88%),radial-gradient(ellipse 54% 54% at 67% 50%,#36322a70,transparent 80%),linear-gradient(98deg,#0e0e0d,#121210 50%,#191510 90%,#181410)}
+.light:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffe0bf0c 1px,transparent 1px),linear-gradient(90deg,#ffe0bf0c 1px,transparent 1px);background-size:clamp(42px,4.15vw,74px) clamp(42px,4.15vw,74px);background-position:73% center;mask-image:radial-gradient(ellipse 58% 68% at 78% 44%,#000 30%,transparent 88%)}
+.light:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--coal),transparent 20%)}
+.face{display:grid;grid-template-columns:46% 54%;grid-template-rows:1fr auto;min-height:min(calc(100svh - var(--header)),60vw,1100px);align-items:center;position:relative}
+.intro{position:relative;z-index:2;padding-block:70px;pointer-events:none}
+.intro>*{pointer-events:auto}
+.intro .kicker{font-size:clamp(.7rem,.9vw,1rem);gap:.95em;white-space:nowrap}
+.intro b,.fig b{font-weight:400;color:#85817b}
+h1{font-size:min(10.67vw,199px);letter-spacing:-.018em;line-height:1.1;margin:.136em 0 .14em -.018em;white-space:nowrap;width:max-content}
+h1 span{color:var(--orange)}
+.pitch{max-width:20em;font-size:clamp(1.12rem,1.64vw,1.9rem);color:#c5c4bc;font-weight:490;letter-spacing:-.022em;line-height:1.48;text-wrap:pretty}
+.cta{margin-top:clamp(30px,2.8vw,50px);display:flex;align-items:center;gap:clamp(25px,2.4vw,48px)}
+.cta .minor{font-size:.975rem}
+.cta .primary{gap:1.3em;padding-inline:1.5em}
+.cta .primary:hover svg{transform:translateY(3px)}
+.rig{position:relative;isolation:isolate;width:108%;margin-left:-1%;pointer-events:none}
+.model{width:100%;aspect-ratio:1/.885;position:relative;top:0;transform:translateY(3%);touch-action:pan-y;cursor:grab;pointer-events:auto;user-select:none;-webkit-user-select:none}
+.model:active{cursor:grabbing}
+.shade{position:absolute;bottom:9%;left:13%;height:17%;width:84%;background:radial-gradient(ellipse closest-side,#000c,transparent);transform:rotate(6deg);transition:opacity .55s}
+.model img{position:absolute;inset:0;width:100%;height:auto;pointer-events:none}
+.model img[hidden],.model img:not([src]){display:none}
+.dial{position:absolute;width:83%;color:#fcd9b246;left:8%;top:48%;transform:translateY(-50%);z-index:-1;opacity:.82}
+.rail{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:2rem;padding:20px 0 27px;min-height:88px;border-top:1px solid var(--thin);border-bottom:1px solid var(--thin)}
+.availability{display:flex;align-items:center;gap:12px;letter-spacing:-.01em;font-size:.91rem;font-weight:580;color:#dedbd5}
+.availability i{width:8px;height:8px;border-radius:50%;background:#aadb84;box-shadow:0 0 0 4px #a9da841a;margin:0 2px 0 4px}
+.controls{display:flex;align-items:center;gap:clamp(15px,2.7vw,50px);justify-content:flex-end}
+.fig{display:flex;align-items:center;gap:11px;color:#e4e2dc;letter-spacing:.062em}
+.fig span,.fig:hover{color:var(--orange)}
+.fig svg{opacity:.75}
+.slider{display:flex;align-items:center;gap:13px}
+.slider input {appearance:none;-webkit-appearance:none;width:min(10.5vw,200px);height:32px;margin:0;cursor:ew-resize;background:linear-gradient(to right,var(--orange) var(--travel,0%),#ffffff46 var(--travel,0%)) center / 100% 2px no-repeat;touch-action:pan-y}
+.slider input::-webkit-slider-thumb{appearance:none;background:var(--orange);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px #221a15}
+.slider input::-moz-range-thumb{background:var(--orange);width:10px;height:10px;border:0;border-radius:50%}
+.switch,.split {display:flex;align-items:center;justify-content:center;margin:0;color:#e6e3dc;gap:9px;height:38px;border:1px solid var(--thin);border-radius:4px}
+.switch{width:36px;height:36px;border-radius:50%}
+.switch :global(svg:first-child){margin-left:2px}
+.switch:not(.playing) :global(svg+svg),.switch.playing :global(svg:first-child){display:none}
+.split{width:116px;font-size:.72rem;margin-left:3px}
+.split:hover,.switch:hover,.split[aria-pressed=true]{color:var(--orange);border-color:currentColor}
+.marker {position:absolute;transition:opacity .24s,visibility .24s;z-index:2}
+.marker-a{left:39.6%;top:30%}
+.marker-b{left:78.4%;top:59%}
+.moved .marker {opacity:0;visibility:hidden}
+.moved .shade{opacity:.5}
+.point {width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#201d19d9;color:var(--paper);border:1px solid #fff9;box-shadow:0 2px 8px #0007,0 0 0 5px #ffffff1c;transform:translate(-50%,-50%)}
+.point:before{content:"";position:absolute;inset:-9px}
+.point:hover,.point[aria-expanded=true]{background:var(--orange);color:#151210;border-color:var(--orange)}
+.point[aria-expanded=true]{transform:translate(-50%,-50%) rotate(45deg)}
+.hint{position:absolute;bottom:calc(100% + 26px);left:-45px;background:#1a1918f7;border:1px solid #ffffff38;box-shadow:0 15px 38px #0006;border-radius:6px;width:min(235px,59vw);font-size:.85rem;line-height:1.55;padding:1rem;color:#dad7cf;cursor:auto}
+.hint strong{color:#fff;font-size:.95rem;display:block;margin-bottom:4px}
+.marker-b .hint{left:auto;right:0}
+.marker:has(.point[aria-expanded=true]){z-index:3}
+@media(min-width:1800px){.slider,.controls{gap:30px}.fig,.split{font-size:.84rem}.split{width:144px}}
+@media(max-width:1100px){
+ .intro .kicker{font-size:.66rem}
+ .pitch{font-size:clamp(1rem,1.85vw,1.24rem);max-width:95%}
+ .cta{gap:23px}.btn.primary,.cta .minor{font-size:.9rem}
+ .fig,.split{font-size:.66rem}
+ .availability{font-size:.85rem}
+ .fig,.slider{gap:9px}
+ .split{width:105px}
+ .rail{gap:12px;padding:18px 0;min-height:80px}
+ .controls{gap:20px}
+ .rig{margin-left:-1%;width:110%}
+}
+@media(max-width:940px){
+ .controls{gap:15px}
+ .fig span,.fig b{display:none}
+ .btn.primary {padding-inline:1.1em}
+ .cta {gap:21px}
+ .intro .kicker{gap:.65em;font-size:.63rem}
+ .face{min-height:min(74vw,750px)}
+ .rig{width:108%}
+ .availability {font-size:.81rem}
+}
+@media(max-width:760px){
+ .light{background:radial-gradient(ellipse 63% 35% at 75% 64%,#97532239,transparent 100%),linear-gradient(145deg,#10100f 29%,#201e1a 68%,#10100f)}
+ .light:before{mask-image:radial-gradient(ellipse 70% 41% at 50% 65%,#000 30%,transparent 100%)}
+ .face{display:flex;flex-direction:column;align-items:stretch}
+ .intro{padding:clamp(42px,8svh,78px) 0 0}
+ .intro .kicker{font-size:clamp(.58rem,2.5vw,.8rem);gap:.82em}
+ h1{font-size:min(21.4vw,137px);line-height:1.08;margin:.17em 0 .18em -.016em}
+ .pitch{font-size:clamp(1.03rem,3.9vw,1.36rem);line-height:1.47;max-width:23em}
+ .cta{margin-top:24px;gap:26px}
+ .model{transform:translateY(4%)}
+ .rig{width:min(110%,540px);align-self:center;margin:-5px 0 0}
+ .rail{display:block;min-height:0;padding:13px 0}
+ .availability{display:none}
+ .controls{justify-content:space-between;width:100%}
+ .fig span,.fig b{display:inline}
+ .slider{gap:11px}
+ .slider input{width:14vw}
+ .point{width:26px;height:26px}
+}
+@media(max-width:530px){
+ .intro{padding-top:clamp(35px,5.9svh,62px)}
+ .fig{font-size:.6rem;gap:5px;letter-spacing:.045em}
+ .fig span,.fig b{display:none}
+ .controls{gap:8px}
+ .slider{gap:10px}
+ .split{width:87px;font-size:.62rem;gap:6px;letter-spacing:.035em;height:34px}
+ .switch{width:32px;height:32px}
+ .cta .minor{font-size:.86rem}
+ .rail{padding:12px 0}
+ .rig{margin-top:0}
+}
+@media(max-width:375px){
+ .slider input{width:12vw}
+ .split{width:76px;margin-left:0}
+ .fig{font-size:.565rem}
+ .intro .kicker{font-size:.54rem}
+ .btn.primary,.cta .minor{font-size:.81rem}
+ .cta{gap:19px}
+}
+</style>

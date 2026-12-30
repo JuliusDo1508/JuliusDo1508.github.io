@@ -1,0 +1,40 @@
+---
+const layers = [
+ ['face','Front','Top copper, pads, and the component footprint layout.'],
+ ['ground','Ground','Inner ground plane. Dark openings show clearance around holes.'],
+ ['power','Power','Inner power plane. Compare the copper around each through-hole.'],
+ ['reverse','Back','Reverse side, viewed from behind. The silkscreen carries the squid.']
+]
+---
+<figure class="board plate">
+ <figcaption class="mono">Hopper FC <b>/</b> 40 × 40 mm</figcaption>
+ <div class="art"><img loading="lazy" width="920" height="920" src="/media/pcb-face.webp" alt={layers[0][2]}/></div>
+ <div class="sides" role="group" aria-label="Printed circuit board view">
+ {layers.map(([file,name,hint],i)=><button type="button" data-src={'/media/pcb-'+file+'.webp'} data-hint={hint} aria-pressed={i===0?'true':'false'}>{name}</button>)}
+ </div>
+ <p aria-live="polite">{layers[0][2]}</p>
+</figure>
+<script>
+ const board=document.querySelector<HTMLElement>('figure.board');
+ if(board){
+   const buttons=[...board.querySelectorAll('button')],image=board.querySelector('img')!;
+   for(const b of buttons)b.onclick=()=>{
+    for(const k of buttons)k.setAttribute('aria-pressed',String(k===b));
+    image.src=b.dataset.src!;image.alt=b.dataset.hint!;
+    board.querySelector('p')!.textContent=image.alt;
+   };
+ }
+</script>
+<style>
+ .board{padding:clamp(21px,3vw,50px);border:1px solid var(--thin);border-radius:8px;text-align:center}
+ .mono{color:var(--muted);font-size:.73rem}
+ .mono b{color:var(--orange);padding-inline:8px}
+ .art{max-width:min(67%,500px);margin:30px auto;filter:drop-shadow(0 12px 19px #0005)}
+ .art img{width:100%;aspect-ratio:1}
+ .sides{display:flex;justify-content:center;gap:6px}
+ button{padding:10px clamp(13px,1.7vw,27px);border:1px solid var(--thin);border-radius:4px;font-size:.9rem;font-weight:670}
+ button[aria-pressed=true]{background:var(--orange);color:var(--coal);border-color:var(--orange)}
+ button:hover{border-color:var(--orange)}
+ p{color:var(--muted);font-size:.9rem;margin-top:17px}
+ @media(max-width:530px){.board{padding:21px 12px}.art{max-width:89%}button{font-size:.8rem;padding:10px 3vw}.sides{gap:5px}p{font-size:.82rem;min-height:3.3em}}
+</style>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+const experience=[
+ ['2026','Dong Hai Mechanics Company Limited','Mechanical Engineering Intern · Bình Định, Vietnam','From June through August, I assisted with industrial equipment models and drawings, supported machining and assembly, and helped with installation, testing, and troubleshooting.'],
+ ['2025–26','Sooner Competitive Robotics','Mechanical team · Sponsor coordination','I worked on the IGVC chassis, suspension, and next-season layout. I also built a one-pound combat robot, competed at the Texas Cup and CROK May Day, and took on sponsor coordination.'],
+ ['2025–26','Sooner Racing Team & Design/Build/Fly','Chassis and fuselage teams · University of Oklahoma','I supported machining and fabrication for the Formula team, then designed a seat concept for the following car. On the aircraft team I worked on the fuselage and structural analysis.'],
+ ['2025–26','University of Oklahoma','Undergraduate research · Chemical Engineering','With Professor Dimitrios Papavassiliou, I modeled heat transfer for photothermal therapy and studied mesh resolution, time-step sensitivity, and energy balance.'],
+ ['2023–25','The Sun Education','Volunteer STEM instructor · Vietnam','I led 16 English-language STEM classes for more than 120 children, using experiments, stories, and art to introduce science. I also helped recruit and coordinate volunteer teachers.']
+];
+const skills=[
+ ['Mechanical design','SolidWorks, Onshape, Autodesk Fusion, assemblies, drawings, and packaging'],
+ ['Analysis','SolidWorks Simulation, Ansys, MATLAB, STAR-CCM+, and Python'],
+ ['Shop & electronics','Fusion CAM, 3D printing, assembly, Altium Designer, Arduino, and ESP32']
+];
+---
+<Base section="About" title="About" description="From Bình Định to Oklahoma and Georgia Tech. My engineering experience, education, and the little robot behind the squid logo.">
+ <div class="page about">
+  <section class="hello">
+   <div>
+    <p class="kicker">About me</p>
+    <h1>Hi, I’m Julius<span class="accent">.</span></h1>
+    <p>I’m a mechanical engineering student at Georgia Tech. I like the part of a project where the model meets the workbench and I find out what I missed.</p>
+    <p>My first year at the University of Oklahoma took me from an autonomous robot to a Formula car and a model aircraft. I’m looking for an internship in mechanical design or mechatronics where I can stay close to the hardware.</p>
+    <div class="links"><a class="btn primary" href="/Julius-Do-Resume.pdf" download>Download résumé <Icon name="download" size={17}/></a><a href="#contact" class="minor">Contact <Icon size={17}/></a></div>
+   </div>
+   <figure>
+    <a href="/work/squid/"><img src="/media/lit.webp" alt="My orange squid keychain powered up in my palm" fetchpriority="high"/><span>See the build <Icon size={17}/></span></a>
+    <figcaption>The squid in the header started here, as a pocket-sized OLED build.</figcaption>
+   </figure>
+  </section>
+  <section class="row">
+   <div><p class="kicker">01 / Background</p><h2>Education<span class="accent">.</span></h2></div>
+   <div class="entries">
+    <div><p class="mono">Expected May 2029</p><h3>Georgia Institute of Technology</h3><strong>B.S. in Mechanical Engineering · Atlanta, Georgia</strong></div>
+    <div><p class="mono">2025–26</p><h3>University of Oklahoma</h3><strong>Mechanical Engineering · Norman, Oklahoma</strong><p>President’s Honor Roll, Fall 2025 and Spring 2026. I also helped plan AIAA events and worked in student food services.</p></div>
+    <div><p class="mono">Certifications · 2025</p><h3>SolidWorks</h3><p>Certified SolidWorks Professional (CSWP) and Certified SolidWorks Associate (CSWA).</p></div>
+   </div>
+  </section>
+  <section class="row" id="experience">
+   <div><p class="kicker">02 / In practice</p><h2>Experience<span class="accent">.</span></h2></div>
+   <div class="entries">{experience.map(([date,title,role,text])=><div><p class="mono">{date}</p><h3>{title}</h3><strong>{role}</strong><p>{text}</p></div>)}</div>
+  </section>
+  <section class="row">
+   <div><p class="kicker">03 / Tools</p><h2>Workbench<span class="accent">.</span></h2></div>
+   <div class="entries">{skills.map(([title,text])=><div><h3>{title}</h3><p>{text}</p></div>)}<a href="/?view=index#work" class="minor">Browse the project index <Icon name="right" size={17}/></a></div>
+  </section>
+  <section class="row">
+   <div><p class="kicker">04 / Off the clock</p><h2>Beyond CAD<span class="accent">.</span></h2></div>
+   <div class="entries">
+    <div><h3>Before robots, there was chess.</h3><p>At Lê Quý Đôn High School for the Gifted in Bình Định, I ran the Leo Chess Club. One event put students on a life-sized board. I also wrote math notes for other students and helped mentor a math club.</p>
+    <p>I still make time for football, piano, photography, and a pair of browser games that started as after-hours projects.</p></div>
+    <a href="/#playground" class="minor">Visit the playground <Icon name="right" size={17}/></a>
+   </div>
+  </section>
+ </div>
+</Base>
+<style>
+ .hello,.row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw;padding:clamp(72px,7.2vw,144px) 0}
+ h1{font-size:clamp(4rem,7.65vw,9rem);margin:.27em 0 .33em}
+ .hello p:not(.kicker),.entries p:not(.mono){font-size:clamp(1.05rem,1.34vw,1.43rem);line-height:1.66;color:#c6c5bf;margin-top:1em;font-weight:480;letter-spacing:-.012em;max-width:40em}
+ .links{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:32px}
+ figure{max-width:640px;width:100%;justify-self:end}
+ figure a{display:block;position:relative;overflow:hidden;border-radius:7px}
+ figure img{width:100%;height:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 45%;transition:transform .5s ease}
+ figure a:hover img{transform:scale(1.03)}
+ figure span{display:flex;align-items:center;gap:12px;position:absolute;bottom:15px;right:15px;padding:10px 15px;border-radius:5px;background:#141411e6;font-size:.92rem;font-weight:670}
+ figcaption{color:var(--muted);font-size:.85rem;margin-top:11px}
+ .row{grid-template-columns:35fr 58fr;align-items:start;border-top:1px solid var(--thin)}
+ .row>div:first-child{position:sticky;top:40px}
+ h2{font-size:min(5.5vw,101px);margin-top:.3em}
+ .entries .mono{color:var(--orange);font-size:.71rem;margin:0 0 13px}
+ .entries div+div{margin-top:34px;padding-top:34px;border-top:1px solid var(--thin)}
+ h3{font-size:clamp(1.52rem,2.1vw,2.6rem);line-height:1.2}
+ .entries strong{display:block;color:#ebdfd3;margin-top:12px;font-weight:590}
+ .entries p:not(.mono){font-size:clamp(1rem,1.14vw,1.29rem)}
+ .entries a{margin-top:29px;color:var(--orange)}
+ .entries a:hover{color:var(--paper)}
+ @media(max-width:860px){.hello,.row{grid-template-columns:1fr;gap:40px;padding:54px 0}.row>div:first-child{position:static}figure{justify-self:start}h1{font-size:13vw}h2{font-size:clamp(3.1rem,10vw,5rem)}.entries strong{font-size:.93rem}.links{gap:17px}.links .minor{font-size:.88rem}}
+</style>

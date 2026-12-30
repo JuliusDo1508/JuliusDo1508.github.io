@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="lightbox" aria-label="Enlarged project image" aria-describedby="photo-caption">
+ <div class="image-bar"><p id="photo-caption"></p><button type="button" autofocus class="tiny" aria-label="Close image"><Icon name="cross"/></button></div>
+ <img id="enlarged" alt=""/>
+</dialog>
+<script>
+ const popup=document.querySelector<HTMLDialogElement>('#lightbox')!;
+ const enlarged=document.querySelector<HTMLImageElement>('#enlarged')!;
+ const shots=[...document.querySelectorAll<HTMLAnchorElement>('.zoom[data-description]')];
+ let index=0;
+ const display=(i:number)=>{
+   index=(i+shots.length)%shots.length;
+   const a=shots[index];
+   enlarged.src=a.href;
+   enlarged.alt=a.querySelector('img')!.alt;
+   document.getElementById('photo-caption')!.textContent=a.dataset.description!;
+ };
+ for(const [i,a] of shots.entries())a.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();display(i);popup.showModal();
+ };
+ popup.addEventListener('click',e=>{if(e.target===popup||e.target===enlarged)popup.close()});
+ popup.querySelector('button')!.onclick=()=>popup.close();
+ popup.addEventListener('keydown',e=>{
+   if(e.key==='ArrowLeft')display(index-1);
+   if(e.key==='ArrowRight')display(index+1);
+ });
+</script>
+<style>
+ #lightbox{position:fixed;background:#171715;color:var(--paper);border-radius:9px;border:1px solid #fff3;max-width:min(96vw,1650px);max-height:96dvh;padding:0}
+ #lightbox::backdrop{background:#090908ed;backdrop-filter:blur(7px)}
+ .image-bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:11px 17px;gap:20px;background:#171715e0;font-size:.9rem}
+ #enlarged{object-fit:contain;max-width:100%;max-height:calc(96dvh - 85px);margin:0 auto;cursor:zoom-out}
+ @media(max-width:560px){.image-bar{font-size:.79rem;padding-inline:11px}.image-bar .tiny{width:35px;height:35px}}
+</style>

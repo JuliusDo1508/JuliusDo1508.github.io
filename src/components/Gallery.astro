@@ -1,0 +1,52 @@
+---
+import type {Media} from '../data/projects';
+import Icon from './Icon.astro';
+interface Props {items:Media[]}
+const {items}=Astro.props;
+---
+<div class:list={['gallery',items.length===1&&'solo']}>
+ {items.map(m=><figure class:list={[m.fit,m.render&&'render']}>
+  <div class:list={['window',m.render&&'plate']}>
+  {m.video ?
+    <video controls muted playsinline aria-label={m.alt} src={'/media/'+m.file+'.mp4'} poster={'/media/'+m.file+'-poster.webp'} preload="none"></video>
+    :<a class="zoom" href={'/media/'+m.file+'.webp'} data-description={m.caption} aria-label={'Enlarge image. '+m.alt}>
+      <img loading="lazy" src={'/media/'+m.file+'.webp'} alt={m.alt}/>
+      <span class="enlarge"><Icon name="expand" size={16}/></span>
+     </a>}
+  </div>
+  <figcaption>{m.caption}</figcaption>
+ </figure>)}
+</div>
+<style>
+ .gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.2vw,40px);margin-inline:auto}
+ .gallery.solo{display:block;max-width:980px}
+ .window{border-radius:7px;position:relative;overflow:hidden;aspect-ratio:1.24;background-color:#1d1d1b;box-shadow:inset 0 0 0 1px #ffffff12}
+ .window:not(.plate){background:#1b1b19}
+ .window:has(video){background:#080807}
+ .window img,.window video,.window a{display:block;width:100%;height:100%;object-fit:contain}
+ figure:not(.contain):not(.portrait):not(.render) .window img{object-fit:cover}
+ .gallery:has(.portrait):not(.solo) .window{aspect-ratio:1.04;max-height:620px}
+ .portrait img{object-fit:contain}
+ .render img{filter:drop-shadow(0 9px 13px #0005)}
+ .solo .window{aspect-ratio:16/9}
+ .solo .render .window{aspect-ratio:1.55}
+ .solo .portrait{width:min(100%,510px);margin:auto}
+ .solo .portrait .window{aspect-ratio:.76}
+ figcaption{font-size:.9rem;color:var(--muted);margin-top:13px;line-height:1.5;letter-spacing:-.005em}
+ .zoom{cursor:zoom-in}
+ .zoom:focus-visible{outline-offset:-3px}
+ .enlarge{display:grid;place-items:center;position:absolute;right:13px;bottom:13px;width:37px;height:37px;border-radius:50%;border:1px solid #fff5;background:#151513da;transition:background .2s}
+ .zoom:hover .enlarge{background:var(--orange);color:#121110}
+ @media(max-width:720px){
+ .gallery{display:block}.gallery figure+figure{margin-top:25px}
+ .gallery .window:not(.plate){aspect-ratio:1.55!important}
+ .gallery .portrait .window{aspect-ratio:.78!important}
+ .gallery .contain .window{aspect-ratio:auto!important}
+ .gallery .contain .window img{height:auto}
+ .gallery .render .window{aspect-ratio:1.14!important}
+ .gallery .window:has(video):not(.portrait .window){aspect-ratio:auto!important}
+ .gallery .window video{height:auto;max-height:78svh}
+ .portrait .window video{height:100%}
+ figcaption{font-size:.84rem}
+ }
+</style>

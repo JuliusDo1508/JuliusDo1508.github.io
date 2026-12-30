@@ -1,0 +1,73 @@
+---
+/* Coordinates from the R05A assembly view. This plate is an illustration. */
+interface Props {interactive?:boolean}
+const {interactive=false}=Astro.props;
+const roof=Array.from({length:4},(_,i)=>i);
+const bolts=[[139,289],[153,282],[127,357],[143,359],[320,409],[341,403],[358,399],[484,374],[501,370],[519,366],[298,291],[428,318],[465,199],[592,226],[724,258],[559,349],[570,364],[653,318],[737,272],[747,478],[665,525],[584,571],[192,602],[193,619],[265,618],[265,637]];
+const supports=[[143,392],[198,485],[166,570],[305,604],[376,556],[433,533],[476,378],[263,324],[394,347],[231,604],[313,674],[181,656],[153,320],[338,151],[537,55]];
+const wheels=[[651,541,.95],[263,588,.74],[519,625,1]];
+const back=['M500 -40 515 216','M624 -39 638 227','M365 158 756 246','M482 196 639 230','M471 495 658 461','M152 298 157 506','M476 491 610 516','M168 588 173 682 305 709 517 584','M302 635 305 709','M173 678 302 614','M167 584 382 551','M306 710 513 594'];
+const rails=['M129 285 526 376','M130 289 136 365','M136 373 272 302','M303 411 406 334','M119 370 324 416 524 377','M138 453 336 498','M130 529 345 570','M150 562 382 603','M330 620 537 582','M125 589 335 633 540 593','M524 378 538 591','M131 377 143 584','M312 423 326 623','M203 259 227 638','M332 137 542 20','M332 138 344 326','M543 20 550 208'];
+---
+<svg class:list={['technical',interactive&&'active']} xmlns="http://www.w3.org/2000/svg" viewBox="12 -30 870 790" focusable="false" aria-hidden="true">
+ <g stroke="#dadad6" stroke-width="1.7" stroke-linejoin="round" fill="#1a1b1a">
+  {wheels.map(([x,y,s])=><g class="sys pod" transform={'translate('+x+' '+y+') rotate(-22) scale('+s+')'}>
+   <ellipse cx="15" cy="8" rx="46" ry="66" fill="#111"/>
+   <ellipse rx="44" ry="65" fill="#131416"/>
+   <ellipse rx="43" ry="61" stroke-dasharray="4 5" stroke-width="7" opacity=".6"/>
+   <ellipse rx="36" ry="52"/><ellipse rx="31" ry="45" fill="#353734"/>
+   {roof.map(i=><path d="M0 -44V45" transform={'rotate('+i*45+') scale(.68 1)'} stroke-width="2"/>)}
+   <path d="M-23 -73v66q22 34 39 7v-66l-12 -18h-26Z" fill="#464643"/>
+   <ellipse cx="-5" cy="-6" rx="13" ry="17" fill="#131516"/><ellipse cx="-5" cy="-6" rx="8" ry="11"/>
+  </g>)}
+  <g class="sys structure">{back.map(d=><g><path d={d} stroke-width="19" stroke-linecap="square" fill="none"/><path d={d} stroke="#1f2222" stroke-width="16" fill="none"/><path d={d} stroke="#93918a" opacity=".66" fill="none" stroke-width="6"/><path d={d} stroke="#1c2020" fill="none" stroke-width="3"/></g>)}</g>
+  <path d="M127 287 463 336 591 374 551 567 133 517Z" fill="#151617"/>
+  <path d="M223 327 480 351 489 440 268 547Z" fill="#2c302e"/>
+  <g class="sys pod">
+    <path d="M379 511 463 465 570 497 489 548Z M377 549 465 505 569 533 492 584Z" fill="#555754"/>
+    <path d="M489 542v30M529 524v34M399 520v24" stroke-width="9"/>
+    <path d="M473 474v41c0 15 44 15 44 0v-41Z" fill="#2b2b29"/>
+    <ellipse cx="495" cy="474" rx="22" ry="8" fill="#151614"/>
+    <path d="M484 483v34M490 485v35M496 486v35M504 485v35" stroke-width="1" opacity=".8"/>
+  </g>
+  <g class="sys payload" stroke="#ffa46c">
+   <path d="M142 382 273 332 451 388 361 441Z" fill="#563220"/>
+   <path d="M142 382 361 441 369 579 146 528Z" fill="#42291d"/>
+   <path d="M361 441 451 388 457 530 369 579Z" fill="#291e19"/>
+   <path d="M239 408 246 551M372 435 380 569M200 404l8 139" opacity=".42" stroke-dasharray="6 5"/>
+  </g>
+  <g class="sys enclosure">
+   <path d="M132 270 364 150 771 240 530 371Z" fill="#393e3e"/>
+   <path d="M530 371 771 240 785 467 543 600Z" fill="#252a2a"/>
+   <path d="M542 374 771 247M540 379 552 586 M551 586 780 462" stroke="#7c817d" stroke-width="1"/>
+   <path d="M269 297 466 188 624 222 427 334Z" fill="#222729"/>
+   <path d="M271 296 466 188 624 222 427 331Z" fill="#444847"/>
+  </g>
+  <g class="sys structure">{rails.map((d,i)=><g>
+   <path d={d} stroke-width={i>12?23:18} stroke-linecap="square" fill="none"/><path d={d} stroke="#1b1e1e" stroke-width={i>12?20:15} fill="none"/>
+   <path d={d} stroke="#8e928b" fill="none" stroke-width={i>12?12:8}/><path d={d} stroke="#171a1b" fill="none" stroke-width={i>12?9:5}/>
+   <path d={d} stroke="#9b9d96" opacity=".65" fill="none" stroke-width="1"/>
+  </g>)}
+  {supports.map(([x,y],i)=><path d="M-1 -2h19v19H-1Z M2 1 15 14V1Z" transform={'translate('+x+' '+y+') rotate('+((i%2)*90+12)+')'} stroke-width="1.7" fill="#2d2f2f"/>)}
+  <path d="M114 366 122 351 151 352 157 372Z M122 280 157 265 165 286 145 305 120 302Z M281 404 326 392 372 398 334 414Z M467 370 516 354 539 368 504 379Z M179 581 201 585 203 629 180 625Z M255 599 279 604 279 645 254 641Z" fill="#393b3a"/>
+  </g>
+  <g class="sys stop" stroke="#ffaf76">
+   <path d="M155 225 176 214 217 223 197 236Z" fill="#9b5d2a"/>
+   <path d="M155 225 197 236 198 282 156 272Z" fill="#6e411d"/>
+   <path d="M197 236 217 223 219 270 198 282Z" fill="#492818"/>
+   <path d="M144 258 168 242C181 234 197 256 183 265L157 281Z" fill="#aa3213"/>
+   <ellipse cx="151" cy="269" rx="11" ry="14" transform="rotate(-39 151 269)" fill="#fb591c"/>
+  </g>
+  {bolts.map(([x,y])=><g><circle cx={x} cy={y} r="4.2" fill="#111" stroke="#d8d9d4"/><circle cx={x} cy={y} r="1.6" stroke="none" fill="#b2b4ab"/></g>)}
+ </g>
+</svg>
+<style>
+ .technical{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 18px #0006)}
+ .sys{transition:opacity .3s,filter .3s}
+ :global(.map[data-focus]) .active .sys{opacity:.36}
+ :global(.map[data-focus="payload"]) .active .payload,
+ :global(.map[data-focus="enclosure"]) .active .enclosure,
+ :global(.map[data-focus="stop"]) .active .stop,
+ :global(.map[data-focus="pod"]) .active .pod,
+ :global(.map[data-focus="structure"]) .active .structure{opacity:1;filter:drop-shadow(0 0 7px #ff7b3066);stroke:#ff9a5c}
+</style>

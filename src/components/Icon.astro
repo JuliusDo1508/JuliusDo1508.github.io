@@ -1,0 +1,18 @@
+---
+interface Props { name?:string; size?:number; }
+const {name='out',size=20}=Astro.props;
+const p:Record<string,string>={
+ out:'M5 19 19 5M5 5h14v14', down:'M12 3v18m-8-8 8 8 8-8', up:'M12 21V3m-8 8 8-8 8 8', right:'M3 12h18m-8-8 8 8-8 8', left:'M21 12H3m8-8-8 8 8 8',
+ download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
+ mail:'M2 4.5h20v15H2zm.6.9L12 13l9.4-7.6',
+ plus:'M3 12h18M12 3v18', cross:'M4 4l16 16m0-16L4 20',
+ expand:'M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6',
+ menu:'M2 7h20M2 17h20', play:'M6 3 20 12 6 21Z', pause:'M8 4v16M16 4v16', cube:'m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ list:'M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12',reset:'M3 11a9 9 0 1 1 1.6 6M3 4v7h7',
+ linkedin:'M5 9v11M5 4v.5M10 9v11m0-6a5 5 0 0 1 10 0v6',
+ copy:'M9 9h12v12H9zm6-3V3H3v12h3',check:'M3 12l6 6L21 6'
+}
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill={name==='play'?'currentColor':'none'} stroke="currentColor" stroke-width={name==='linkedin'?3:1.7} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p[name]}/></svg>

@@ -1,0 +1,31 @@
+---
+const data=[
+ ['Shell & side supports',1.79],['Silicone padding',1.76],['Thermal layers',.44],['Brackets & hardware',.38],['Cover',.05]
+] as const;
+const total=data.reduce((a,b)=>a+b[1],0);
+---
+<figure class="weight plate">
+ <div class="head"><p class="mono">R03 / Estimated mass</p><strong>{total.toFixed(2)} <span>kg</span></strong></div>
+ <dl>
+  {data.map(([label,mass],i)=><div>
+    <dt>{label}</dt>
+    <dd><span class:list={['bar',i===1&&'insert']} style={'--size:'+mass/1.79*100+'%'}></span><span>{mass.toFixed(2)} kg</span></dd>
+  </div>)}
+ </dl>
+ <figcaption>Modeled volumes and candidate material densities. Excludes final chassis clamps and local reinforcement. SRT 27 Seat Design, Fig. 6.</figcaption>
+</figure>
+<style>
+ .weight{border-radius:7px;padding:clamp(22px,4vw,70px);border:1px solid var(--thin)}
+ .head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--thin);padding-bottom:23px;margin-bottom:29px}
+ .head p{color:#cac7bc}
+ strong{font:400 clamp(2rem,3.5vw,3.8rem)/1 var(--display);letter-spacing:-.01em}
+ strong span{color:var(--orange);font:500 .5em var(--mono)}
+ dl{display:grid;gap:21px}
+ dl>div,dd{display:grid;align-items:center;column-gap:22px}
+ dl>div{grid-template-columns:minmax(185px,22%) 1fr}
+ dd{grid-template-columns:1fr 6em;text-align:right;font-family:var(--mono);font-size:.93rem}
+ .bar{display:block;height:14px;background:linear-gradient(90deg,#777975,#c8c5bc var(--size),#fff1 var(--size));border-radius:1px}
+ .bar.insert{background:linear-gradient(90deg,#bb4412,var(--orange) var(--size),#fff1 var(--size))}
+ figcaption{color:var(--muted);font-size:.88rem;line-height:1.55;border-top:1px solid var(--thin);padding-top:19px;margin-top:32px}
+ @media(max-width:640px){.head p{font-size:.6rem}dl>div{display:block;position:relative}dd{display:block}dd span+span{position:absolute;top:0;right:0}dt,.head,dd{font-size:.85rem}.bar{height:10px;margin-top:6px}figcaption{font-size:.81rem}.head{margin-bottom:21px}.head strong{white-space:nowrap}}
+</style>

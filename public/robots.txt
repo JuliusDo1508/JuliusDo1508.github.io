@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://juliusdo1508.github.io/sitemap-index.xml

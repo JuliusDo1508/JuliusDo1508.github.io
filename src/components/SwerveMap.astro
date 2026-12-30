@@ -1,0 +1,50 @@
+---
+import SwervePlate from './SwervePlate.astro';
+const list=[
+ ['all','Assembly','Start with the whole machine, then isolate a subsystem to see how it fits.'],
+ ['payload','Payload','The long side of the payload lies horizontally across the extended frame. The open top leaves room to reach it.'],
+ ['enclosure','Covers','The smaller lid gives access to the center of the bay without removing a full side panel.'],
+ ['pod','Swerve','Each module needs a rigid mounting surface and enough room for the wheel to turn under the chassis.'],
+ ['stop','E-stop','A separate upright puts the stop button outside the payload bay and above the surrounding rails.'],
+ ['structure','Frame','Slotted rails join the open extension to the covered bay. The fastener layout has to leave room for tools.']
+];
+---
+<div class="map plate">
+ <div class="drawing"><SwervePlate interactive/></div>
+ <div class="notes">
+  <p class="mono">R05A <span>/</span> Component map</p>
+  <div class="parts" role="group" aria-label="Highlight components">
+   {list.map(([key,title,note],i)=><button type="button" data-key={key} data-note={note} aria-pressed={i===0?'true':'false'}><span class="mono">{i.toString().padStart(2,'0')}</span>{title}</button>)}
+  </div>
+  <p class="detail" aria-live="polite">{list[0][2]}</p>
+ </div>
+</div>
+<p class="description">Illustration based on the R05A SolidWorks view above. Select a component to highlight it.</p>
+<script>
+ const root=document.querySelector<HTMLElement>('.map.plate');
+ if(root){
+   const buttons=[...root.querySelectorAll('button')];
+   for(const button of buttons)button.onclick=()=>{
+    const key=button.dataset.key!;
+    if(key==='all')delete root.dataset.focus;
+    else root.dataset.focus=key;
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+    root.querySelector('.detail')!.textContent=button.dataset.note!;
+   };
+ }
+</script>
+<style>
+ .map{display:grid;grid-template-columns:57fr 43fr;align-items:center;gap:2vw;padding:0 3% 2% 1%;border-radius:8px;border:1px solid var(--thin)}
+ .drawing{aspect-ratio:1.1;width:100%}
+ .notes{padding:2rem 0}
+ .notes>p.mono{color:var(--muted)}
+ .notes .mono span{color:var(--orange)}
+ .parts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:21px}
+ .parts button{display:flex;align-items:center;justify-content:start;gap:12px;min-height:53px;padding:8px 12px;border:1px solid var(--thin);border-radius:5px;font-size:clamp(.9rem,1.1vw,1.03rem);font-weight:640;background:#10100f63}
+ .parts button[aria-pressed=true]{background:#462a1b;border-color:var(--orange)}
+ .parts button:hover{border-color:var(--orange)}
+ .parts button span{color:var(--orange);font-size:.67rem}
+ .detail{min-height:6.7em;line-height:1.6;color:#d0cfc9;font-size:clamp(.96rem,1.15vw,1.2rem);margin-top:18px}
+ .description{font-size:.87rem;color:var(--muted);margin-top:12px}
+ @media(max-width:840px){.map{display:block;padding:0 18px 0}.drawing{max-width:470px;margin:auto}.notes{padding:20px 0 12px}.parts{margin-top:14px}.parts button{min-height:44px;gap:9px;padding:8px 10px}.detail{font-size:.93rem;margin-top:12px}.description{font-size:.82rem}}
+</style>

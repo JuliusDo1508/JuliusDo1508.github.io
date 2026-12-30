@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+const pieces=[
+ {id:'hyokai',title:'HYŌKAI',time:'0:57',label:'Browser game',text:'A nine-floor dive through flooded temples. I gave Kevin Ngo’s Hollowcore an underwater world, a new cast, and a story about a missing patrol.',credit:'Based on Hollowcore by Kevin Ngo (MIT). Gameplay captured in-engine, with some scenes set up for the trailer.'},
+ {id:'machines',title:'The Machines That Moved Us',time:'1:10',label:'Racing game',text:'Race a lap, adjust the car, and look at the trace. Alongside the racing, I built an interactive history of the machines under the bodywork.',credit:'Recorded in-engine with a staged crash and parts of the HUD hidden. Trailer music by Komiku (CC0).'},
+ {id:'squidbit',title:'SquidBit',time:'2:11',label:'Animated opening',text:'A lost match, a call to friends, and a pickup game. I cut this opening around the little sounds that connect a keyboard, a phone, and a football pitch.',credit:'Original opening sequence. Korean and English subtitles appear in the picture.'}
+];
+---
+<section class="playground" id="playground" aria-labelledby="play-title">
+ <div class="page">
+  <div class="play-title"><div><p class="kicker">After hours</p><h2 id="play-title">Playground<span class="accent">.</span></h2></div>
+   <p>Two browser games and an animated opening. I directed these projects with help from ChatGPT, Codex, and Claude.</p>
+  </div>
+  <div class="movies">
+   {pieces.map((p)=><article>
+    <a class="preview" href={'/media/'+p.id+'.mp4'} data-film={p.id} aria-label={'Play '+p.title+' video, '+p.time}>
+     <img loading="lazy" width="1280" height="720" alt="" src={'/thumbs/'+p.id+'.webp'}/>
+     <span class="play"><Icon name="play" size={19}/></span>
+     <span class="duration mono">{p.time}</span>
+    </a>
+    <span class="mono genre">{p.label}</span>
+    <h3>{p.title}</h3>
+    <p>{p.text}</p>
+    <div class="watch">
+     {p.id!=='squidbit'?<>
+       <a href={'https://juliusdo1508.github.io/'+p.id+'/'} class="minor">Play game <Icon size={15}/></a>
+       <a href={'https://github.com/JuliusDo1508/'+p.id} class="minor">GitHub <Icon size={14}/></a>
+     </>:<a class="minor" href="/media/squidbit.mp4" data-film="squidbit">Watch opening <Icon name="play" size={14}/></a>}
+    </div>
+    <dialog id={p.id} aria-labelledby={p.id+'-title'} aria-describedby={p.id+'-credit'}>
+     <div class="dialog-head">
+      <strong id={p.id+'-title'}>{p.title}</strong>
+      <button class="tiny" type="button" aria-label="Close video"><Icon name="cross"/></button>
+     </div>
+     <video aria-label={p.title+' video'} controls playsinline preload="none" data-poster={'/media/'+p.id+'-cover.webp'} src={'/media/'+p.id+'.mp4'}>
+       <track default={false} kind="captions" srclang="en" label="English · scene guide" src={'/media/'+p.id+'.vtt'}/>
+       <a href={'/media/'+p.id+'.mp4'}>Open MP4</a>
+     </video>
+     <div class="dialog-foot"><p id={p.id+'-credit'}>{p.credit} {p.id==='hyokai'&&<a href="https://github.com/kevintngo/hollowcore">Original project</a>}{p.id==='machines'&&<a href="https://creativecommons.org/publicdomain/zero/1.0/">License</a>}</p><a href={'/media/'+p.id+'.mp4'} class="minor">Open MP4 <Icon size={14}/></a></div>
+    </dialog>
+   </article>)}
+  </div>
+ </div>
+</section>
+<script>
+ const openFilm=(id:string)=>{
+  const modal=document.getElementById(id) as HTMLDialogElement|null;
+  if(!(modal instanceof HTMLDialogElement))return;
+  modal.showModal();
+  const video=modal.querySelector('video')!;
+  if(!video.poster)video.poster=video.dataset.poster!;
+  video.play().catch(()=>{});
+ };
+ document.querySelectorAll<HTMLAnchorElement>('[data-film]').forEach(trigger=>trigger.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();
+  openFilm(trigger.dataset.film!);
+ });
+ document.querySelectorAll<HTMLDialogElement>('.movies dialog').forEach(d=>{
+  d.addEventListener('close',()=>d.querySelector('video')!.pause());
+  d.querySelector('button')!.addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ });
+</script>
+<style>
+ .playground{padding-block:clamp(74px,8vw,150px);background:linear-gradient(164deg,#191917 0%,#10100f 78%);border-top:1px solid var(--thin)}
+ .play-title{display:grid;align-items:end;grid-template-columns:1.25fr 1fr;gap:32px}
+ h2{margin:.24em 0 0 -.01em}
+ .play-title>p{font-size:clamp(1rem,1.28vw,1.35rem);max-width:28em;justify-self:end;color:#cccac2}
+ .movies{margin-top:clamp(32px,4vw,78px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.1vw,45px)}
+ article{display:flex;flex-direction:column;min-width:0}
+ .preview{border-radius:6px;position:relative;display:block;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#161616}
+ .preview img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transition:transform .54s ease}
+ .preview:hover img{transform:scale(1.05)}
+ .preview:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 49%,#0009);box-shadow:inset 0 0 0 1px #ffffff1f;border-radius:inherit}
+ .play,.duration{position:absolute;bottom:14px;z-index:1}
+ .play{display:grid;place-items:center;left:14px;background:var(--paper);color:var(--coal);padding-left:2px;border-radius:50%;width:43px;height:43px;transition:background .2s}
+ .preview:hover .play{background:var(--orange)}
+ .duration{font-size:.7rem;letter-spacing:.06em;right:16px;background:#101010bb;padding:3px 7px;border-radius:3px}
+ .genre{color:var(--orange);margin:24px 0 11px;font-size:.7rem}
+ h3{font-size:clamp(1.51rem,1.94vw,2.43rem);line-height:1.15}
+ article>p{color:var(--muted);font-size:clamp(.97rem,1.07vw,1.18rem);font-weight:480;margin:14px 0 24px}
+ .watch{display:flex;gap:26px;margin-top:auto;font-size:.92rem}
+ .watch .minor{gap:.47em}
+ .watch .minor:first-child{color:var(--orange)}
+ .watch .minor:first-child:hover{color:var(--paper)}
+ dialog{padding:0;width:min(1220px,94vw);max-height:94dvh;max-width:none;border:1px solid #fff3;border-radius:10px;background:#151514;color:var(--paper);overscroll-behavior:contain}
+ dialog::backdrop{background:#050504e6;backdrop-filter:blur(7px)}
+ .dialog-head,.dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:12px 21px}
+ .dialog-head{letter-spacing:-.02em;font-size:1.15rem}
+ .dialog-foot{font-size:.82rem;color:var(--muted);padding-block:17px}
+ .dialog-foot a{color:var(--paper);white-space:nowrap}
+ .dialog-foot p a{text-decoration:underline}
+ dialog video{background:#000;width:100%;max-height:calc(90dvh - 160px);aspect-ratio:16/9}
+ :global(body:has(dialog[open])){overflow:hidden}
+ @media(max-width:830px){.movies{gap:18px}.play-title{grid-template-columns:1fr 1fr}.play{width:34px;height:34px;left:10px;bottom:10px}.duration{right:8px;bottom:10px}}
+ @media(max-width:740px){.play-title{display:block}.play-title h2{font-size:clamp(2.6rem,12.4vw,5rem)}.play-title>p{margin-top:19px;justify-self:start}.movies{grid-template-columns:1fr;gap:53px}.play{width:42px;height:42px;bottom:14px;left:14px}.duration{bottom:14px;right:14px}.genre{margin:20px 0 7px}.dialog-foot{display:block}.dialog-foot .minor{margin-top:13px}.dialog-head,.dialog-foot{padding:12px}.dialog-head{font-size:1rem}.dialog-head .tiny{width:35px;height:35px}}
+</style>

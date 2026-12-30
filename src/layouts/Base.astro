@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+interface Props {title?:string; description?:string; cover?:string; section?:string; }
+const {title,description='Julius Do, mechanical engineering student at Georgia Tech. Robots, race car hardware, electronics, and the tests that changed my designs.',cover='/social.jpg',section=''}=Astro.props;
+const pageTitle=title ? title+' — Julius Do' : 'Julius Do — Mechanical Engineering';
+const email='juliusdo@gatech.edu';
+const nav=[['Work','/#work'],['Playground','/#playground'],['About','/about/'],['Contact','#contact']];
+const canonical = new URL(Astro.url.pathname,Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#10100f"/>
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <meta property="og:site_name" content="Julius Do"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content={pageTitle}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={new URL(cover,Astro.site)}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={pageTitle}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Julius Do',url:Astro.site,jobTitle:'Mechanical Engineering Student',affiliation:{'@type':'CollegeOrUniversity',name:'Georgia Institute of Technology'},sameAs:['https://github.com/JuliusDo1508','https://www.linkedin.com/in/tuanphuoc1508/']})}/>
+  <slot name="head"/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast page">
+   <a class="signature" href="/" aria-label="Julius Do, home"><img alt="" width="36" height="40" src="/favicon.svg"/> Julius Do</a>
+   <nav id="primary" aria-label="Main">{nav.map(([label,url])=><a class:list={{current:label===section}} href={url}>{label}</a>)}</nav>
+   <div class="tools">
+    <a class="resume" href="/Julius-Do-Resume.pdf" target="_blank" rel="noopener">Résumé <Icon name="out" size={15}/></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="primary"><Icon name="menu"/><Icon name="cross"/></button>
+   </div>
+  </header>
+  <main id="main"><slot/></main>
+  <footer id="contact" class="page">
+    <div class="foot-main">
+      <div><p class="kicker">Get in touch</p><h2>Let’s build<br/>something<span>.</span></h2></div>
+      <div class="address">
+       <p>I'm looking for mechanical design and mechatronics internships. Have a project or a question?</p>
+       <div><a href={'mailto:'+email}>{email} <Icon/></a><button id="copy" class="tiny" aria-label="Copy email address" title="Copy email address"><Icon name="copy" size={18}/></button><span role="status" id="copied"></span></div>
+       <ul class="social"><li><a href="https://www.linkedin.com/in/tuanphuoc1508/">LinkedIn <Icon size={14}/></a></li><li><a href="https://github.com/JuliusDo1508">GitHub <Icon size={14}/></a></li><li><a href="/Julius-Do-Resume.pdf" download>Résumé <Icon name="download" size={15}/></a></li></ul>
+      </div>
+    </div>
+    <div class="end mono"><div><img src="/favicon.svg" width="26" height="30" loading="lazy" alt=""/> © {new Date().getUTCFullYear()} Julius Do</div><a href="#top">Back to top <Icon name="up" size={14}/></a></div>
+  </footer>
+  <script>
+    const btn=document.querySelector<HTMLButtonElement>('.menu')!;
+    const nav=document.querySelector<HTMLElement>('#primary')!;
+    const setMenu=(open:boolean)=>{btn.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)};
+    btn.onclick=()=>setMenu(btn.getAttribute('aria-expanded')!=='true');
+    document.addEventListener('click',e=>{if(!btn.contains(e.target as Node))setMenu(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);btn.focus()}});
+    const copy=document.querySelector<HTMLButtonElement>('#copy')!, status=document.querySelector('#copied')!;
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText('juliusdo@gatech.edu');status.textContent='Copied'}catch{status.textContent='Select the email to copy'}setTimeout(()=>status.textContent='',2500)};
+  </script>
+</body>
+</html>

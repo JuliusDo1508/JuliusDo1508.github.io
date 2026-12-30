@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found">
+ <meta slot="head" name="robots" content="noindex"/>
+ <section class="page">
+   <div><p class="kicker">404 / Page not found</p>
+   <h1>Missing part<span class="accent">.</span></h1>
+   <a class="btn primary" href="/#work">Back to projects <Icon name="right" size={17}/></a></div>
+   <img src="/motion/60.webp" width="1920" height="1699" alt="Exploded view of the suspension"/>
+ </section>
+</Base>
+<style>
+ section{min-height:65svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-block:55px}
+ h1{font-size:min(8.6vw,160px);margin:.24em 0 .38em}
+ @media(max-width:720px){section{grid-template-columns:1fr;gap:23px}h1{font-size:14vw}}
+</style>

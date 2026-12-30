@@ -1,0 +1,98 @@
+---
+import {sizes} from '../scripts/heat';
+---
+<div class="heat plate">
+ <div class="cap"><strong>Layered slab</strong><span class="mono">Illustration · Dec 2026</span></div>
+ <div class="key"><span>Current grid</span><span>2,048-cell reference</span></div>
+ <svg id="profile" viewBox="0 0 700 345" role="img" aria-label="Temperature versus position through three layers with both ends fixed at zero">
+   <rect x="54" y="24" width="156" height="278" fill="#ffffff06"/>
+   <rect x="210" y="24" width="312" height="278" fill="#ff75200d"/>
+   <rect x="522" y="24" width="156" height="278" fill="#ffffff06"/>
+   <g stroke="#fff3" stroke-dasharray="5 5" fill="none"><path d="M210 24v278 M522 24v278M54 93.5h624M54 163h624M54 232.5h624"/></g>
+   <path d="M54 24v278h624" stroke="#fff6" fill="none"/>
+   <g class="labels">
+    <text x="132" y="49">I</text><text x="366" y="49">II</text><text x="600" y="49">III</text>
+    <text x="54" y="331">0</text><text x="366" y="331">Position</text><text x="678" y="331">1</text>
+    <text x="25" y="46">T*</text><text x="25" y="307">0</text>
+    <text id="y-mid" x="24" y="169"></text>
+   </g>
+   <path id="area" fill="#ff661a21"/>
+   <path id="reference" fill="none" stroke="white" stroke-width="4" stroke-dasharray="8 6"/>
+   <path id="current" fill="none" stroke="var(--orange)" stroke-width="3"/>
+   <g id="cells" fill="#ff9c58"></g>
+ </svg>
+ <div class="numbers" aria-live="polite">
+   <div>Peak T* <strong id="t-max"></strong></div>
+   <div>Profile error <strong id="error"></strong></div>
+ </div>
+ <div class="choices">
+   <div><label for="resolution">Grid cells <output id="cells-text" for="resolution">16</output></label>
+   <input type="range" id="resolution" min="0" max={sizes.length-1} value="1" step="1"/></div>
+   <div><label for="k">Layer II conductivity <output id="k-text" for="k">0.40</output></label>
+   <input type="range" id="k" min="0.2" max="2" step="0.05" value="0.4"/></div>
+ </div>
+ <details>
+  <summary>Equations and assumptions</summary>
+  <p>The slab runs from x = 0 to 1. Both ends are held at T* = 0. The material interfaces sit at x = 0.25 and 0.75. Layer conductivities are 1, the slider value, and 1.2.</p>
+  <p class="formula">−d(k dT*/dx)/dx = exp[−120(x − 0.46)²]</p>
+  <p>A cell-centered finite-volume solver balances heat flow at each face using the two neighboring half-cell resistances. The profile error is the largest absolute difference between the interpolated solution and the reference at the reference cell centers, divided by the reference peak. All quantities are dimensionless.</p>
+ </details>
+ <noscript>Enable JavaScript to vary the mesh and conductivity.</noscript>
+</div>
+<script>
+ import {sizes,compare,sample} from '../scripts/heat';
+ const slider=document.querySelector<HTMLInputElement>('#resolution');
+ if(slider) {
+   const k=document.querySelector<HTMLInputElement>('#k')!;
+   const write=(id:string,v:string)=>document.getElementById(id)!.textContent=v;
+   const makePoint=(x:number,y:number,top:number)=>[(54+x*624).toFixed(2),(302-278*y/top).toFixed(2)];
+   const plot=()=>{
+    const n=sizes[Number(slider.value)],mid=Number(k.value);
+    const {run,ref,error}=compare(n,mid);
+    const top=Math.ceil(Math.max(run.peak,ref.peak)*1.18/.02)*.02;
+    slider.setAttribute('aria-valuetext',n+' cells');
+    write('cells-text',String(n));write('k-text',mid.toFixed(2));
+    write('t-max',run.peak.toFixed(4));write('error',error.toFixed(error<.1?3:2)+'%');
+    write('y-mid',(top/2).toFixed(2));
+    const pts=run.t.map((t,i)=>makePoint((i+.5)/n,t,top));
+    const curve='M54,302L'+pts.join('L')+'L678,302';
+    document.getElementById('area')!.setAttribute('d',curve+'Z');
+    document.getElementById('current')!.setAttribute('d',curve);
+    const fine=Array.from({length:401},(_,i)=>makePoint(i/400,sample(ref.t,i/400),top));
+    document.getElementById('reference')!.setAttribute('d','M'+fine.join('L'));
+    document.getElementById('cells')!.replaceChildren(...pts.map(([cx,cy])=>{
+     const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+     circle.setAttribute('cx',cx);circle.setAttribute('cy',cy);circle.setAttribute('r',n<=32?'4.6':'2.1');
+     return circle;
+    }));
+   };
+   slider.oninput=plot;k.oninput=plot;plot();
+ }
+</script>
+<style>
+ .heat{border:1px solid var(--thin);border-radius:8px;padding:clamp(18px,2.8vw,50px);max-width:900px;margin:0 auto}
+ .cap,.key,.key span,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .cap strong{font-size:clamp(1.1rem,1.6vw,1.7rem);letter-spacing:-.035em}
+ .cap span{font-size:.66rem;color:var(--orange)}
+ .key{color:var(--muted);font-size:.82rem;justify-content:start;margin-top:17px;gap:24px}
+ .key span{gap:8px}
+ .key span:before{content:"";width:22px;border-top:2px solid var(--orange)}
+ .key span+span:before{border-top:2px dashed #fff}
+ #profile{width:100%;margin-top:11px}
+ .labels{text-anchor:middle;fill:#d3d0c8;font:16px var(--mono)}
+ .numbers,.choices{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:1px solid var(--thin);padding:20px 0;font-size:.88rem;color:#ccc9c2}
+ .numbers{margin-top:15px}
+ .numbers strong{display:block;font:500 clamp(1.35rem,2vw,2.1rem) var(--mono);color:var(--paper);margin-top:6px}
+ .choices input{width:100%;margin:8px 0 0;accent-color:var(--orange);height:28px;cursor:ew-resize}
+ output{font-family:var(--mono);color:var(--orange)}
+ details{font-size:.9rem;color:var(--muted);border-top:1px solid var(--thin);padding-top:19px}
+ summary{cursor:pointer;color:var(--paper);font-weight:690}
+ details p{margin-top:13px}
+ .formula{font-family:var(--mono);font-size:.86rem;color:#ffc6a3}
+ @media(max-width:630px){
+ .choices{grid-template-columns:1fr;gap:13px}.cap{flex-wrap:wrap;gap:3px}
+ .cap span{font-size:.59rem}.key{font-size:.71rem;gap:12px;flex-wrap:wrap}
+ .labels{font-size:21px}.key span:before{width:16px}
+ .numbers{font-size:.82rem;gap:8px}.heat{padding:16px}
+ }
+</style>
