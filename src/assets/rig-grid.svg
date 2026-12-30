@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 770" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="grid" gradientUnits="userSpaceOnUse" cx="195" cy="500" r="273" gradientTransform="translate(0 -77.5) scale(1 1.155)">
+      <stop offset=".3" stop-color="#ffe0bf" stop-opacity=".048"/>
+      <stop offset="1" stop-color="#ffe0bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="none" stroke="url(#grid)" d="M2.5 0V770M44.5 0V770M86.5 0V770M128.5 0V770M170.5 0V770M212.5 0V770M254.5 0V770M296.5 0V770M338.5 0V770M380.5 0V770M0 196.5H390M0 238.5H390M0 280.5H390M0 322.5H390M0 364.5H390M0 406.5H390M0 448.5H390M0 490.5H390M0 532.5H390M0 574.5H390M0 616.5H390M0 658.5H390M0 700.5H390M0 742.5H390"/>
+</svg>

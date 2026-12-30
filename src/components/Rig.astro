@@ -43,7 +43,7 @@ const tick=[...Array(96)].map((_,i)=>i);
       </div>
     </div>
     <div class="rail">
-      <div class="availability"><i aria-hidden="true"></i>Open to internships</div>
+      <a class="availability" href="#contact"><i aria-hidden="true"></i><span>Open to mechanical design &amp; mechatronics internships</span></a>
       <div class="controls">
         <a class="fig mono" href={url}><span>Fig. 01</span> <b>/</b> IGVC suspension <Icon size={13}/></a>
         <div class="slider">
@@ -83,9 +83,11 @@ h1 span{color:var(--orange)}
 .dial{position:absolute;width:83%;color:#fcd9b246;left:8%;top:48%;transform:translateY(-50%);z-index:-1;opacity:.82}
 .rail{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:2rem;padding:20px 0 27px;min-height:88px;border-top:1px solid var(--thin);border-bottom:1px solid var(--thin)}
 .availability{display:flex;align-items:center;gap:12px;letter-spacing:-.01em;font-size:.91rem;font-weight:580;color:#dedbd5}
-.availability i{width:8px;height:8px;border-radius:50%;background:#aadb84;box-shadow:0 0 0 4px #a9da841a;margin:0 2px 0 4px}
-.controls{display:flex;align-items:center;gap:clamp(15px,2.7vw,50px);justify-content:flex-end}
-.fig{display:flex;align-items:center;gap:11px;color:#e4e2dc;letter-spacing:.062em}
+.availability:hover{color:var(--paper)}
+.availability span{text-wrap:balance}
+.availability i{flex:none;width:8px;height:8px;border-radius:50%;background:#aadb84;box-shadow:0 0 0 4px #a9da841a;margin:0 2px 0 4px}
+.controls{display:flex;flex:none;align-items:center;gap:clamp(15px,2.7vw,50px);justify-content:flex-end}
+.fig{display:flex;align-items:center;gap:11px;color:#e4e2dc;letter-spacing:.062em;white-space:nowrap}
 .fig span,.fig:hover{color:var(--orange)}
 .fig svg{opacity:.75}
 .slider{display:flex;align-items:center;gap:13px}
@@ -136,7 +138,8 @@ h1 span{color:var(--orange)}
 }
 @media(max-width:760px){
  .light{background:radial-gradient(ellipse 63% 35% at 75% 64%,#97532239,transparent 100%),linear-gradient(145deg,#10100f 29%,#201e1a 68%,#10100f)}
- .light:before{mask-image:radial-gradient(ellipse 70% 41% at 50% 65%,#000 30%,transparent 100%)}
+ /* One vector grid avoids compositing a full-screen mask on phones. */
+ .light:before{background:url('../assets/rig-grid.svg') center/100% 100% no-repeat;mask-image:none}
  .face{display:flex;flex-direction:column;align-items:stretch}
  .intro{padding:clamp(42px,8svh,78px) 0 0}
  .intro .kicker{font-size:clamp(.58rem,2.5vw,.8rem);gap:.82em}
@@ -145,8 +148,8 @@ h1 span{color:var(--orange)}
  .cta{margin-top:24px;gap:26px}
  .model{transform:translateY(4%)}
  .rig{width:min(110%,540px);align-self:center;margin:-5px 0 0}
- .rail{display:block;min-height:0;padding:13px 0}
- .availability{display:none}
+ .rail{display:flex;flex-direction:column-reverse;gap:14px;min-height:0;padding:13px 0}
+ .availability{justify-content:center;padding:2px 0 3px;font-size:clamp(.79rem,3.15vw,.93rem);line-height:1.45;gap:8px}
  .controls{justify-content:space-between;width:100%}
  .fig span,.fig b{display:inline}
  .slider{gap:11px}

@@ -55,7 +55,12 @@ const canonical = new URL(Astro.url.pathname,Astro.site);
       <div class="address">
        <p>I'm looking for mechanical design and mechatronics internships. Have a project or a question?</p>
        <div><a href={'mailto:'+email}>{email} <Icon/></a><button id="copy" class="tiny" aria-label="Copy email address" title="Copy email address"><Icon name="copy" size={18}/></button><span role="status" id="copied"></span></div>
-       <ul class="social"><li><a href="https://www.linkedin.com/in/tuanphuoc1508/">LinkedIn <Icon size={14}/></a></li><li><a href="https://github.com/JuliusDo1508">GitHub <Icon size={14}/></a></li><li><a href="/Julius-Do-Resume.pdf" download>Résumé <Icon name="download" size={15}/></a></li></ul>
+       <ul class="social">
+         <li><a href="https://www.linkedin.com/in/tuanphuoc1508/">LinkedIn <Icon size={14}/></a></li>
+         <li><a href="https://github.com/JuliusDo1508">GitHub <Icon size={14}/></a></li>
+         <li><a href="/Julius-Do-Resume.pdf" download>Résumé <Icon name="download" size={15}/></a></li>
+         <li><a href="/Julius-Do-Selected-Work.pdf" download title="Four projects in five pages · 1.45 MB">Project PDF <Icon name="download" size={15}/></a></li>
+       </ul>
       </div>
     </div>
     <div class="end mono"><div><img src="/favicon.svg" width="26" height="30" loading="lazy" alt=""/> © {new Date().getUTCFullYear()} Julius Do</div><a href="#top">Back to top <Icon name="up" size={14}/></a></div>

@@ -34,7 +34,7 @@ test('Every sequence frame, movie, scene guide and résumé is present',()=>{
   check('/media/'+id+'.mp4');check('/media/'+id+'-cover.webp');check('/media/'+id+'.vtt');
  }
  for(const side of ['face','ground','power','reverse'])check('/media/pcb-'+side+'.webp');
- check('/social.jpg');check('/Julius-Do-Resume.pdf');
+ check('/social.jpg');check('/Julius-Do-Resume.pdf');check('/Julius-Do-Selected-Work.pdf');
 });
 test('Public media have web formats, descriptive filenames, and fit the hosting limits',()=>{
  for(const name of fs.readdirSync('public',{recursive:true})){

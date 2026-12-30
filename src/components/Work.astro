@@ -96,6 +96,18 @@ const topics=['All work','Robotics','Fabrication','Aerospace','Simulation','Elec
  for(const b of topics)b.onclick=()=>{changeTopic(b);save()};
  window.addEventListener('popstate',read);
  if(location.search)read();
+ // Let photos load just before a deferred chapter enters the phone viewport.
+ const network=(navigator as Navigator & {connection?:{saveData?:boolean,effectiveType?:string}}).connection;
+ if(matchMedia('(max-width:740px)').matches && !network?.saveData && !/2g/.test(network?.effectiveType??'')){
+   const upcoming=new IntersectionObserver(entries=>{
+     for(const item of entries){
+       if(!item.isIntersecting || work.classList.contains('compact'))continue;
+       for(const img of item.target.querySelectorAll<HTMLImageElement>('.card:not([hidden]) img'))img.loading='eager';
+       upcoming.unobserve(item.target);
+     }
+   },{rootMargin:'1100px 0px'});
+   chapters.forEach(chapter=>upcoming.observe(chapter));
+ }
 </script>
 <style>
  .work{padding:clamp(84px,9vw,160px) 0 clamp(80px,9vw,155px);display:flex;flex-direction:column}
@@ -194,11 +206,7 @@ const topics=['All work','Robotics','Fabrication','Aerospace','Simulation','Elec
  .cube{right:9px;bottom:9px}
  }
  @media(max-width:740px){
- /* Delay offscreen card layout on phones. Keep exact heights on anchor visits. */
- :global(html:not(:has(:target))) .work:not(.compact) .card{
-   content-visibility:auto;
-   contain-intrinsic-block-size:auto calc(60vw + 140px);
- }
+ .card .plate:before{content:none}
  .work-intro{align-items:center;flex-wrap:wrap}
  .work-intro h2{font-size:clamp(2.65rem,9.8vw,4rem)}
  .view{align-self:flex-end;margin-bottom:1px}

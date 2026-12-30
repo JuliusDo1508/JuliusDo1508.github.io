@@ -120,9 +120,13 @@ try{
  assert.equal(await mobile.locator('#primary').isVisible(),true);
  await activate(mobile,'#primary a[href="/about/"]');
  await mobile.waitForURL('**/about/');
- const pdf=await mobile.request.get(base+'/Julius-Do-Resume.pdf');
- assert.ok(pdf.ok()&&(await pdf.body()).subarray(0,4).toString()==='%PDF');
- console.log('PASS mobile navigation and PDF');
+ for(const file of ['Julius-Do-Resume.pdf','Julius-Do-Selected-Work.pdf']){
+  const link=mobile.locator('.hello a[download][href="/'+file+'"]');
+  assert.ok(await link.isVisible());
+  const pdf=await mobile.request.get(base+'/'+file);
+  assert.ok(pdf.ok()&&(await pdf.body()).subarray(0,4).toString()==='%PDF');
+ }
+ console.log('PASS mobile navigation and PDF downloads');
  const fallback=await open({viewport:{width:375,height:812}});
  await fallback.addInitScript(()=>{
   const init=HTMLCanvasElement.prototype.getContext;

@@ -1,6 +1,6 @@
 # Julius Do · Mechanical Engineering
 
-[Portfolio](https://juliusdo1508.github.io/) · [Project index](https://juliusdo1508.github.io/?view=index#work) · [Résumé](https://juliusdo1508.github.io/Julius-Do-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/tuanphuoc1508/)
+[Portfolio](https://juliusdo1508.github.io/) · [Project index](https://juliusdo1508.github.io/?view=index#work) · [Selected work PDF](https://juliusdo1508.github.io/Julius-Do-Selected-Work.pdf) · [Résumé](https://juliusdo1508.github.io/Julius-Do-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/tuanphuoc1508/)
 
 [![Julius Do and an illustrated swerve suspension assembly](public/social.jpg)](https://juliusdo1508.github.io/)
 

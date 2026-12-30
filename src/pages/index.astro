@@ -5,3 +5,31 @@ import Work from '../components/Work.astro';
 import Playground from '../components/Playground.astro';
 ---
 <Base><Rig /><Work /><Playground /></Base>
+
+<style is:global>
+ /* Skip layout for distant sections on phones. Direct links and filtered
+    results use measured heights so the browser can target the exact row. */
+ @media screen and (max-width:740px){
+   html:not(:has(:target)) {
+     .work:not(.compact):has([data-topic="All work"][aria-pressed="true"]){
+       /* Each image is about 60vw tall, plus a caption and a gap. */
+       .chapter{
+         content-visibility:auto;
+         contain-intrinsic-block-size:auto calc(179vw + 505px);
+       }
+       .chapter:has(.card:nth-child(4)){
+         contain-intrinsic-block-size:auto calc(239vw + 675px);
+       }
+       .interlude{
+         content-visibility:auto;
+         contain-intrinsic-block-size:auto clamp(190px, 484px - 56vw, 312px);
+       }
+     }
+     .playground{
+       content-visibility:auto;
+       contain-intrinsic-block-size:auto calc(115vw + 1110px);
+     }
+     footer{content-visibility:auto;contain-intrinsic-block-size:auto 665px}
+   }
+ }
+</style>

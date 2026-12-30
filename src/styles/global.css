@@ -66,8 +66,11 @@ h1 .accent,h2 .accent,.accent {color:var(--orange)}
 .address>div>a svg {width:.84em;height:.84em}
 .address>div>a:hover {color:#ff944d}
 #copied {position:absolute;bottom:-1.7rem;color:var(--muted);font-size:.9rem}
-.social {display:flex;gap:clamp(21px,2.7vw,44px)}
-.social a {font-size:.96rem;gap:.46em}
+.social {display:flex;gap:clamp(19px,2vw,34px);flex-wrap:wrap}
+.social a {font-size:.96rem;gap:.46em;white-space:nowrap}
+@media (min-width:841px) and (max-width:1060px),(max-width:480px){
+ .social{display:grid;grid-template-columns:repeat(2,max-content);column-gap:32px;row-gap:15px}
+}
 .end {display:flex;align-items:center;justify-content:space-between;padding:30px 0 40px;color:var(--muted);font-size:.69rem}
 .end div,.end a {display:flex;align-items:center;gap:12px}
 .end a:hover {color:var(--paper)}
